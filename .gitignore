@@ -172,16 +172,20 @@ dist_git_branch
 /*.pc
 /*.service
 /*.tar.gz
-debian/oxool.*
 /*-generate-proof-key
 /*-systemplate-setup
 /*.spec
 /.libs
 
+debian/.debhelper
+debian/autoreconf.*
 debian/control
 debian/copyright
-debian/rules
+debian/debhelper-build-stamp
+debian/files
 debian/oxool*
+debian/rules
+debian/tmp
 *.rpm
 
 # Ignore Vagrant state files
