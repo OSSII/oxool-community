@@ -232,6 +232,7 @@ oxool_build_dep_pkgs=(
     python3-polib
     rpm-build
     rsync
+    systemd-rpm-macros
     yum-utils
 )
 if ! dnf install -y "${oxool_build_dep_pkgs[@]}"; then
