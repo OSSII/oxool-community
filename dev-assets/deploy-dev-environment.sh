@@ -144,6 +144,9 @@ runtime_dependency_pkgs=(
     # For configuring the members of the systemd-journal user group
     shadow-utils
 
+    # For checking the virtualization environment
+    virt-what
+
     # For configuring third-party software repostitories
     wget
 
@@ -332,6 +335,27 @@ if command -v firewall-cmd >/dev/null \
         exit 2
     fi
 fi
+
+if ! mapfile -t virt_types < <(virt-what); then
+    printf \
+        'Error: Unable to query the virtualization environment.\n' \
+        1>&2
+    exit 2
+fi
+
+for type in "${virt_types[@]}"; do
+    if test "${type}" == docker \
+        && ! git config --global --get safe.directory; then
+        printf \
+            'Info: Workarounding dubious ownership problem in container environments...\n'
+        if ! git config --global --add safe.directory /project; then
+            printf \
+                'Error: Unable to workaround dubious ownership problem in container environments.\n' \
+                1>&2
+            exit 2
+        fi
+    fi
+done
 
 printf \
     'Info: Operation completed without errors.  Run "vagrant provision default --provision-with nextcloud" if you need a Nextcloud deployment.\n'
