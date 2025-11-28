@@ -269,6 +269,9 @@ auxillary_utility_pkgs=(
 
     # For checking port listening processes using the netstat utility
     net-tools
+
+    # For visualizing directory tree structure
+    tree
 )
 if ! dnf install "${auxillary_utility_pkgs[@]}" -y; then
     printf \
