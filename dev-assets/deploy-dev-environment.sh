@@ -93,6 +93,29 @@ if ! operation_timestamp="$(date +%Y%m%d-%H%M%S)"; then
 fi
 
 printf \
+    'Info: Loading the operating system information...\n'
+os_release_file=/etc/os-release
+if ! source "${os_release_file}"; then
+    printf \
+        'Error: Unable to load the operating system information.\n' \
+        1>&2
+    exit 2
+fi
+
+required_os_release_vars=(
+    ID
+)
+for var in "${required_os_release_vars[@]}"; do
+    if ! test -v "${var}"; then
+        printf \
+            'Error: The "%s" os-release variable is not set.\n' \
+            "${var}" \
+            1>&2
+        exit 2
+    fi
+done
+
+printf \
     'Info: Applying full system upgrade to apply possible OS bug fixes...\n'
 if ! dnf upgrade -y; then
     printf \
@@ -167,13 +190,13 @@ if ! dnf module enable nodejs:18 -y; then
 fi
 
 # For the cppunit development package
-printf \
-    'Info: Configuring the powertools software repository...\n'
-if ! dnf config-manager --set-enabled powertools; then
-    printf \
-        'Error: Unable to configure the powertools software repository.\n' \
-        1>&2
-    exit 2
+if test "${ID}" == rocky; then
+    if ! crb enable; then
+        printf \
+            'Error: Unable to enable the CRB/Powertools software repository.\n' \
+            1>&2
+        exit 2
+    fi
 fi
 
 printf \
