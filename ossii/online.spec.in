@@ -94,7 +94,7 @@ sed -i "/^ReadWritePaths/d;/^ProtectControlGroups/d;/^ProtectSystem/d" %{buildro
 %{_docdir}/%{name}/*
 %dir %attr(755, @OXOOL_USER_ID@, root) /usr/share/fonts/%{name}
 %{_mandir}/man1/*
-/usr/lib/systemd/system/*.service
+%{_unitdir}/*.service
 
 %dir %{_sysconfdir}/%{name}
 %config(noreplace) %{_sysconfdir}/pam.d/%{name}
