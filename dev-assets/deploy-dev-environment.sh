@@ -104,6 +104,7 @@ fi
 
 required_os_release_vars=(
     ID
+    VERSION_ID
 )
 for var in "${required_os_release_vars[@]}"; do
     if ! test -v "${var}"; then
@@ -114,6 +115,8 @@ for var in "${required_os_release_vars[@]}"; do
         exit 2
     fi
 done
+
+version_id_major="${VERSION_ID%%.*}"
 
 printf \
     'Info: Applying full system upgrade to apply possible OS bug fixes...\n'
@@ -194,6 +197,18 @@ if test "${ID}" == rocky; then
     if ! crb enable; then
         printf \
             'Error: Unable to enable the CRB/Powertools software repository.\n' \
+            1>&2
+        exit 2
+    fi
+fi
+
+if test "${ID}" == rocky \
+    && test "${version_id_major}" -eq 9; then
+    printf \
+        'WORKAROUND: Upgrade OpenSSH server to prevent crashing on Rocky Linux 9...\n'
+    if ! dnf install -y openssh-server; then
+        printf \
+            'Error: Unable to upgrade OpenSSH server to prevent crashing on Rocky Linux 9.\n' \
             1>&2
         exit 2
     fi
