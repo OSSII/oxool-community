@@ -230,7 +230,6 @@ oxool_build_dep_pkgs=(
     make
     nodejs
     pam-devel
-    'poco*'
     poco-devel
     python3-devel
     python3-lxml
