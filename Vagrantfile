@@ -2,7 +2,7 @@
 # vi: set ft=ruby :
 # Vagrant environment configuration file
 #
-# Copyright 2024 Buo-ren, Lin <buoren.lin@ossii.com.tw>
+# Copyright 2026 Buo-ren Lin (OSSII) <buoren.lin@ossii.com.tw>
 # SPDX-License-Identifier: LicenseRef-Proprietary
 
 # All Vagrant configuration is done below. The "2" in Vagrant.configure
@@ -27,7 +27,21 @@ Vagrant.configure("2") do |config|
   config.vm.network "private_network", ip: "192.168.56.10"
 
   # Shared folder does not work at the moment, use Rsync to sync files instead
-  config.vm.synced_folder ".", "/vagrant", disabled: true
+  config.vm.synced_folder ".", "/vagrant",
+    type: "rsync",
+    rsync__args: [
+      "--verbose",
+      "--archive",
+      "--delete",
+      "--compress",
+      "--safe-links"
+    ],
+    rsync__chown: true,
+    rsync__exclude: [
+      ".vagrant/",
+      "jails/",
+      "systemplate/"
+    ]
 
   # Provider-specific configuration so you can fine-tune various
   # backing providers for Vagrant. These expose provider-specific options.
