@@ -407,6 +407,82 @@ if ! systemctl restart httpd; then
     exit 2
 fi
 
+printf \
+    'Info: Patching PHP configuration for Nextcloud server...\n'
+php_ini_file=/etc/php.ini
+sed_opts=(
+    --in-place
+
+    # Use extended regular expressions
+    --regexp-extended
+
+    --expression='s@^memory_limit = [^\n]*@memory_limit = 512M@'
+)
+if ! sed "${sed_opts[@]}" "${php_ini_file}"; then
+    printf \
+        'Error: Unable to patch PHP configuration for Nextcloud server.\n' \
+        1>&2
+    exit 2
+fi
+
+printf \
+    'Info: Restart PHP-FPM to apply PHP configuration changes...\n'
+if ! systemctl restart php-fpm; then
+    printf \
+        'Error: Unable to restart PHP-FPM to apply PHP configuration changes.\n' \
+        1>&2
+    exit 2
+fi
+
+printf \
+    'Info: Running Nextcloud initial configuration...\n'
+curl_opts=(
+    # We don't care the response body nor the header itself
+    --head
+    --output /dev/null
+
+    # Don't print progress
+    --silent
+
+    # Return error exit status when receiving an error response
+    --fail
+)
+if ! curl "${curl_opts[@]}" http://192.168.56.10/nextcloud/index.php; then
+    printf \
+        'Error: Unable to run Nextcloud initial configuration.\n' \
+        1>&2
+    exit 2
+fi
+
+printf \
+    'Info: Working around missing database migration after Nextcloud deployment...\n'
+if ! sudo -u apache php -f /var/www/html/nextcloud/occ maintenance:repair --include-expensive; then
+    printf \
+        'Error: Unable to workaround database migration missing after Nextcloud deployment.\n' \
+        1>&2
+    exit 2
+fi
+
+printf \
+    'Info: Installing the Nextcloud Office application...\n'
+if ! sudo -u apache php -f /var/www/html/nextcloud/occ \
+    app:install richdocuments; then
+    printf \
+        'Error: Unable to install the Nextcloud Office application.\n' \
+        1>&2
+    exit 2
+fi
+
+printf \
+    'Info: Enabling the Nextcloud Office application...\n'
+if ! sudo -u apache php -f /var/www/html/nextcloud/occ \
+    app:enable richdocuments; then
+    printf \
+        'Error: Unable to enable the Nextcloud Office application.\n' \
+        1>&2
+    exit 2
+fi
+
 # NOTE: In Docker container there's no FirewallD
 if command -v firewall-cmd >/dev/null; then
     printf \
