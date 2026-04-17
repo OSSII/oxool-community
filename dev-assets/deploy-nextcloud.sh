@@ -77,6 +77,33 @@ if test "${EUID}" -ne 0; then
     exit 1
 fi
 
+
+printf \
+    'Info: Loading the operating system information...\n'
+os_release_file=/etc/os-release
+if ! source "${os_release_file}"; then
+    printf \
+        'Error: Unable to load the operating system information.\n' \
+        1>&2
+    exit 2
+fi
+
+required_os_release_vars=(
+    ID
+    VERSION_ID
+)
+for var in "${required_os_release_vars[@]}"; do
+    if ! test -v "${var}"; then
+        printf \
+            'Error: The "%s" os-release variable is not set.\n' \
+            "${var}" \
+            1>&2
+        exit 2
+    fi
+done
+
+version_id_major="${VERSION_ID%%.*}"
+
 printf \
     'Info: Installing the script runtime dependencies...\n'
 runtime_dep_pkgs=(
@@ -172,7 +199,7 @@ fi
 
 printf \
     'Info: Configuring the remi software repository...\n'
-if ! dnf install -y https://rpms.remirepo.net/enterprise/remi-release-8.rpm; then
+if ! dnf install -y "https://rpms.remirepo.net/enterprise/remi-release-${version_id_major}.rpm"; then
     printf \
         'Error: Unable to configure the remi software repository.\n' \
         1>&2
