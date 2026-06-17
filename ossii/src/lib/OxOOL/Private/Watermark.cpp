@@ -49,7 +49,7 @@ void Watermark::enhanceWatermark(const std::shared_ptr<ClientSession>& clientSes
     Poco::JSON::Object userExtraInfo;
     try
     {
-        userExtraInfo = parser.parse(clientSession->getUserExtraInfo()).extract<Poco::JSON::Object>();
+        userExtraInfo = *parser.parse(clientSession->getUserExtraInfo()).extract<Poco::JSON::Object::Ptr>();
     }
     catch (const Poco::Exception& exc)
     {
