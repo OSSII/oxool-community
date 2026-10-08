@@ -28,6 +28,8 @@ services:
       #- TZ=CST-8
     init: true
     command: sleep infinity
+    ports:
+      - '9980:9980'
 
   redhat-test:
     container_name: oxool-community-rhtest
@@ -49,4 +51,4 @@ services:
     init: true
     command: sleep infinity
     ports:
-      - '9980:9980'
+      - '9981:9980'
