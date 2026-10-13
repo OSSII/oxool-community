@@ -1,11 +1,11 @@
-oxool (5.0.3) UNRELEASED; urgency=medium
+oxool (5.0.3) noble; urgency=medium
 
   * Fix hardcoded systemd unit path in the RPM spec file
   * Fix incorrect handling in the watermark functionality
 
  -- Buo-ren Lin (OSSII) <buoren.lin@ossii.com.tw>  Tue, 13 Oct 2026 15:20:43 +0800
 
-oxool (5.0.2-1) UNRELEASED; urgency=medium
+oxool (5.0.2-1) noble; urgency=medium
 
   * Bump to version 5.0.2.
 
