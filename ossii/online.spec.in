@@ -202,5 +202,9 @@ fi
 
 
 %changelog
+* Tue Oct 13 2026 Buo-ren Lin (OSSII) <buoren.lin@ossii.com.tw> - 5.0.3-1
+- Fix hardcoded systemd unit path in the RPM spec file
+- Fix incorrect handling in the watermark functionality
+
 * Wed Jul 12 2023 Chiaming Teng <firefly@ossii.com.tw> - 5.0.0-1
 - Initial package
