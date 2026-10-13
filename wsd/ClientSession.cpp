@@ -1815,7 +1815,7 @@ bool ClientSession::handleKitToClientMessage(const std::shared_ptr<Message>& pay
 #endif
 
     // OSSII extended features. --------------------------------------------
-    if (_extSession->handleKitToClientMessage(payload))
+    if (_extSession && _extSession->handleKitToClientMessage(payload))
     {
         return true;
     }
