@@ -1,3 +1,9 @@
+oxool (5.0.4) noble; urgency=medium
+
+  * fix(ClientSession): Fix improper handling of _extSession(M2079)
+
+ -- Buo-ren Lin (OSSII) <buoren.lin@ossii.com.tw>  Wed, 14 Oct 2026 11:43:27 +0800
+
 oxool (5.0.3) noble; urgency=medium
 
   * Fix hardcoded systemd unit path in the RPM spec file
